@@ -105,7 +105,7 @@ if ticker:
         st.metric(label=f"{ticker} Predicted 5-Day Price", value= f"${predicted_price:,.2f}", delta=f"{pct_return:+.2f}%")
                   
     st.subheader(f"{ticker} — Last 60 Trading Days")
-    st.line_chart(Stock_Data[["Close", "MA_20"]].tail(60))
+    st.line_chart(Stock_Data["Close"].tail(60))
     with st.expander("⚠️ Important Disclaimer"):
         st.markdown(
             """
