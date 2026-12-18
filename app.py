@@ -105,6 +105,11 @@ if ticker:
         st.metric(label=f"{ticker} Predicted 5-Day Price", value= f"${predicted_price:,.2f}", delta=f"{pct_return:+.2f}%")
     st.write("Debug - Raw scaled prediction:", float(raw_pred[0][0]))
     st.write("Debug - Feature means:", latest_scaled.mean(axis=0).round(2))
+    st.write("Training feature means (`x_scaler.mean_`):", np.round(x_scaler.mean_, 3))
+st.write("Training feature stds (`x_scaler.scale_`):", np.round(x_scaler.scale_, 3))
+if hasattr(x_scaler, "feature_names_in_"):
+    st.write("Exact training feature names:", list(x_scaler.feature_names_in_))
+
     st.subheader(f"{ticker} — Last 60 Trading Days")
     st.line_chart(Stock_Data["Close"].tail(60))
     with st.expander("⚠️ Important Disclaimer"):
