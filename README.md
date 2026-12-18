@@ -34,9 +34,9 @@ Through this project, I gained experience with time-series data, feature enginee
 I also learned that training a model successfully is different from demonstrating that it makes useful predictions.
 
 ## Website
-If you would rather view this project as a website, you can click on the link below to open a website with the project incorporated in it. 
 
-Link : https://stock-return-predictor.streamlit.app/ 
+You can try out the live website here: [stock-return-predictor.streamlit.app](https://streamlit.app)
+
 
 
 ## Limitations
