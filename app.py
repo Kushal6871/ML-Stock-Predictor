@@ -103,7 +103,8 @@ if ticker:
 
     with col2:
         st.metric(label=f"{ticker} Predicted 5-Day Price", value= f"${predicted_price:,.2f}", delta=f"{pct_return:+.2f}%")
-                  
+    st.write("Debug - Raw scaled prediction:", float(raw_pred[0][0]))
+    st.write("Debug - Feature means:", latest_scaled.mean(axis=0).round(2))
     st.subheader(f"{ticker} — Last 60 Trading Days")
     st.line_chart(Stock_Data["Close"].tail(60))
     with st.expander("⚠️ Important Disclaimer"):
