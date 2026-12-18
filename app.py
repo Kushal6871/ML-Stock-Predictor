@@ -48,7 +48,7 @@ if ticker:
         st.stop()
 
     if isinstance(Stock_Data.columns, pd.MultiIndex):
-        Stock_Data.columns = Stock_Data.columns.get_levels_values(0)
+        Stock_Data.columns = Stock_Data.columns.get_level_values(0)
 
     Stock_Data.ffill(inplace=True)
 
