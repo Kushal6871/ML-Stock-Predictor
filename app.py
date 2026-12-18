@@ -11,12 +11,12 @@ class LSTM_Model(nn.Module):
         super().__init__()
         self.lstm = nn.LSTM(
             input_size=7,
-            hidden_size=8,
+            hidden_size=32,
             num_layers=2,
-            dropout=0.5,
+            dropout=0.2,
             batch_first=True
         )
-        self.fc = nn.Linear(8, 1)
+        self.fc = nn.Linear(32, 1)
 
     def forward(self, x):
         output, _ = self.lstm(x)
