@@ -79,7 +79,7 @@ if ticker:
 
     Stock_Data.dropna(inplace=True)
 
-    features = ["Return", "MA_20_ratio", "RSI_14", "MACD","MACD_Histogram", "Volume_Ratio", "Volatility_20"]
+    features = ['MA_20_ratio','RSI_14','Return','MACD_Histogram','Return_t-1','Volume_Ratio','Volatility_20']
 
     if len(Stock_Data) < 60:
         st.warning("Not enough historical data (need at least 60 valid trading days) to make a prediction.")
