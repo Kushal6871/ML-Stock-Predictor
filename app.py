@@ -41,7 +41,7 @@ st.title("Welcome to my LSTM Stock Return Predictor")
 ticker = st.text_input("Enter a stock ticker:", "NVDA").strip().upper()
 
 if ticker:
-    Stock_Data = yf.download(ticker, period="5y", progress=False)
+    Stock_Data = yf.download(ticker, period="1y", progress=False)
    
     if Stock_Data.empty:
         st.error(f"No data found for ticker '{ticker}'. Please check the symbol.")
