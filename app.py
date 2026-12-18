@@ -70,7 +70,7 @@ if ticker:
     EMA_26 = Stock_Data['Close'].ewm(span=26, adjust=False).mean()
     Stock_Data['MACD'] = EMA_12 - EMA_26
     Stock_Data['MACD_Signal'] = Stock_Data['MACD'].ewm(span=9, adjust=False).mean()
-    Stock_Data['MACD_Histogram'] = Stock_Data['MACD_Signal'] - Stock_Data['MACD']
+    Stock_Data['MACD_Histogram'] = (Stock_Data['MACD_Signal'] - Stock_Data['MACD'])/Stock_Data['Close']
 
     Stock_Data['Return'] = Stock_Data['Close'].pct_change() * 100
     Stock_Data['Return_t-1'] = Stock_Data['Return'].shift(1)
