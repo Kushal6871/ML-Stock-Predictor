@@ -96,7 +96,7 @@ if ticker:
 
     st.metric(
         label=f"Predicted 5-Day Return ({ticker})",
-        value=f"{round(final_prediction, 3)}%"
+        value=f"{float(final_prediction):.3f}%"
     )
     st.subheader(f"{ticker} — Last 60 Trading Days")
     st.line_chart(Stock_Data[["Close", "MA_20"]].tail(60))
