@@ -94,10 +94,16 @@ if ticker:
 
     final_prediction = y_scaler.inverse_transform(raw_pred)[0][0]
 
-    st.metric(
-        label=f"Predicted 5-Day Return ({ticker})",
-        value=f"{float(final_prediction):.3f}%"
-    )
+    current_price = float(Stock_Data["Close"].iloc[-1])
+    pct_return = float(final_prediction)
+    predicted_price = current_price * (1 + pct_return/100)
+    col1,col2 = st.columns(2)
+    with col1:
+        st.metric(label=f"{ticker} Current Close",value = f"${current_price:,.2f}")
+
+    with col2:
+        st.metric(label=f"{ticker} Predicted 5-Day Price", value= f"${predicted_price:,.2f}", delta=f"{pct_return:+2f}%")
+                  
     st.subheader(f"{ticker} — Last 60 Trading Days")
     st.line_chart(Stock_Data[["Close", "MA_20"]].tail(60))
     with st.expander("⚠️ Important Disclaimer"):
