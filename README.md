@@ -35,7 +35,7 @@ I also learned that training a model successfully is different from demonstratin
 
 ## Website
 
-You can try out the live website here: [stock-return-predictor.streamlit.app](stock-return-predictor.streamlit.app)
+You can try out the live website here: https://stock-return-predictor.streamlit.app/. 
 
 
 
