@@ -1,4 +1,4 @@
-# NVDA Stock Return Predictor
+# Stock Return Predictor
 
 A machine learning project exploring whether an LSTM neural network can predict NVIDIA (NVDA) stock returns over the next five trading days.
 
