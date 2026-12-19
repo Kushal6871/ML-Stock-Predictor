@@ -37,7 +37,7 @@ def load_artifacts():
 
 model, x_scaler, y_scaler = load_artifacts()
 
-st.title("Welcome to my LSTM Stock Return Predictor")
+st.title("Welcome to Stock Return Predictor")
 ticker = st.text_input("Enter a stock ticker:", "NVDA").strip().upper()
 
 if ticker:
